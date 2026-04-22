@@ -28,6 +28,13 @@ void dfs(Node* node, int parentVal, int depthVal, vector<int>& depth, vector<int
     dfs(node->right, node->val, depthVal + 1, depth, parent);
 }
 
+void destroy(Node* node) {
+    if (!node) return;
+    destroy(node->left);
+    destroy(node->right);
+    delete node;
+}
+
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
@@ -60,5 +67,7 @@ int main() {
         }
         cout << (ok ? 1 : 0) << "\n";
     }
+
+    destroy(root);
     return 0;
 }
